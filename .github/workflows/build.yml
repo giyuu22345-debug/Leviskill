@@ -1,0 +1,21 @@
+name: Build LeviSkill
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Giải nén
+        run: unzip -oq "$(ls *.zip | head -n 1)" -d _src
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build
+        run: mvn -B -f "$(find _src -name pom.xml | head -n 1)" clean package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LeviSkill
+          path: _src/**/target/LeviSkill-*.jar
